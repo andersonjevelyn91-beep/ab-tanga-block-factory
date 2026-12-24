@@ -157,7 +157,8 @@ module.exports = async function handler(req, res) {
   }
 
   const urlObj = new URL(req.url, `http://${req.headers.host || "localhost"}`);
-  const pathname = urlObj.pathname;
+  const rawPath = urlObj.pathname;
+  const pathname = rawPath.length > 1 ? rawPath.replace(/\/+$/, "") : rawPath;
 
   try {
     if (req.method === "GET" && pathname === "/api/config") {
