@@ -99,7 +99,7 @@ async function writeStore(store) {
 }
 
 function getTokenSecret(store) {
-  return process.env.TOKEN_SECRET || crypto.createHash("sha256").update((store.settings.adminPassword || "admin123") + ":abtanga-v1").digest("hex");
+  return process.env.TOKEN_SECRET || crypto.createHash("sha256").update((process.env.ADMIN_PASSWORD || store.settings.adminPassword || "admin123") + ":abtanga-v1").digest("hex");
 }
 
 function signToken(payload, secret) {
@@ -238,7 +238,8 @@ module.exports = async function handler(req, res) {
     if (req.method === "POST" && pathname === "/api/admin/login") {
       const body = await readBody(req);
       const store = await readStore();
-      if (String(body.password || "") !== store.settings.adminPassword) {
+      const expectedPassword = process.env.ADMIN_PASSWORD || store.settings.adminPassword;
+      if (String(body.password || "") !== expectedPassword) {
         return sendJson(res, 401, { error: "Invalid password" });
       }
       const token = signToken({ role: "admin", exp: Date.now() + 24 * 60 * 60 * 1000 }, getTokenSecret(store));
