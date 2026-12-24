@@ -54,7 +54,17 @@ async function readStore() {
     if (res.ok) {
       const data = await res.json();
       if (data && data.result) {
-        return typeof data.result === "string" ? JSON.parse(data.result) : data.result;
+        let parsed = data.result;
+        try {
+          while (typeof parsed === "string") {
+            parsed = JSON.parse(parsed);
+          }
+        } catch (_) {
+          parsed = null;
+        }
+        if (parsed && typeof parsed === "object" && parsed.settings) {
+          return parsed;
+        }
       }
     }
     const fresh = createDefaultStore();
@@ -77,7 +87,7 @@ async function writeStore(store) {
         Authorization: `Bearer ${kv.token}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(JSON.stringify(store)),
+      body: JSON.stringify(store),
     });
     return;
   }
