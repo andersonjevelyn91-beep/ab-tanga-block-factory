@@ -1,0 +1,12 @@
+{
+  "name": "abtanga-block-factory",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AB-TANGA BLOCK FACTORY website, order portal, and admin dashboard",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

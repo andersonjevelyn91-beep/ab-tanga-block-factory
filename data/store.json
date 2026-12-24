@@ -1,0 +1,184 @@
+{
+  "settings": {
+    "companyName": "AB-TANGA BLOCK FACTORY",
+    "whatsappNumber": "233598955126",
+    "callNumber": "+233 59 895 5126",
+    "email": "info@abtanga-blocks.com",
+    "address": "Tarkwa, Western Region, Ghana",
+    "adminPassword": "admin123",
+    "mapQuery": "5°13'49.67\"N 2°00'49.10\"W",
+    "mapLabel": "Tarkwa, Western Region, Ghana",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=5.3018,-1.9886"
+  },
+  "products": [
+    {
+      "id": "6-solid",
+      "category": "Solid",
+      "name": "6-inch Solid Block",
+      "dims": "400 x 150 x 200mm",
+      "price": 8.5,
+      "inStock": true,
+      "stockCount": 1700,
+      "isPaverOrCurb": false,
+      "perSqm": 12.5
+    },
+    {
+      "id": "6-hollow",
+      "category": "Hollow",
+      "name": "6-inch Hollow Block",
+      "dims": "400 x 150 x 200mm",
+      "price": 8,
+      "inStock": true,
+      "stockCount": 6000,
+      "isPaverOrCurb": false,
+      "perSqm": 12.5
+    },
+    {
+      "id": "5-solid",
+      "category": "Solid",
+      "name": "5-inch Solid Block",
+      "dims": "400 x 125 x 200mm",
+      "price": 8,
+      "inStock": true,
+      "stockCount": 1500,
+      "isPaverOrCurb": false,
+      "perSqm": 12.5
+    },
+    {
+      "id": "5-hollow",
+      "category": "Hollow",
+      "name": "5-inch Hollow Block",
+      "dims": "400 x 125 x 200mm",
+      "price": 7.5,
+      "inStock": true,
+      "stockCount": 7500,
+      "isPaverOrCurb": false,
+      "perSqm": 12.5
+    },
+    {
+      "id": "4-solid",
+      "category": "Solid",
+      "name": "4-inch Solid Block",
+      "dims": "400 x 100 x 200mm",
+      "price": 7.5,
+      "inStock": true,
+      "stockCount": 1000,
+      "isPaverOrCurb": false,
+      "perSqm": 12.5
+    },
+    {
+      "id": "4-hollow",
+      "category": "Hollow",
+      "name": "4-inch Hollow Block",
+      "dims": "400 x 100 x 200mm",
+      "price": 7.25,
+      "inStock": true,
+      "stockCount": 1200,
+      "isPaverOrCurb": false,
+      "perSqm": 12.5
+    }
+  ],
+  "analytics": {
+    "totalVisits": 16,
+    "visits": [
+      {
+        "path": "/order/",
+        "referrer": "http://localhost:8080/",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "timestamp": "2026-12-24T05:16:23.054Z"
+      },
+      {
+        "path": "/order/",
+        "referrer": "http://localhost:8080/",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "timestamp": "2026-12-24T04:54:38.175Z"
+      },
+      {
+        "path": "/order/",
+        "referrer": "http://localhost:8080/",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "timestamp": "2026-12-22T19:06:51.154Z"
+      },
+      {
+        "path": "/order/",
+        "referrer": "http://localhost:8080/",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "timestamp": "2026-12-22T19:04:52.161Z"
+      },
+      {
+        "path": "/",
+        "referrer": "",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "timestamp": "2026-12-22T19:04:25.274Z"
+      },
+      {
+        "path": "/",
+        "referrer": "",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+        "timestamp": "2026-12-22T19:01:08.142Z"
+      },
+      {
+        "path": "/",
+        "referrer": "",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "timestamp": "2026-12-22T18:59:32.507Z"
+      },
+      {
+        "path": "/order/",
+        "referrer": "",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "timestamp": "2026-12-22T18:57:46.396Z"
+      },
+      {
+        "path": "/",
+        "referrer": "",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "timestamp": "2026-12-22T18:56:52.066Z"
+      },
+      {
+        "path": "/order/",
+        "referrer": "",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "timestamp": "2026-12-22T17:46:22.332Z"
+      },
+      {
+        "path": "/order/",
+        "referrer": "",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "timestamp": "2026-12-22T17:45:28.996Z"
+      },
+      {
+        "path": "/",
+        "referrer": "",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "timestamp": "2026-12-22T17:44:53.664Z"
+      },
+      {
+        "path": "/",
+        "referrer": "http://localhost:8080/admin/",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "timestamp": "2026-12-22T17:33:32.834Z"
+      },
+      {
+        "path": "/",
+        "referrer": "",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "timestamp": "2026-12-22T17:31:14.080Z"
+      },
+      {
+        "path": "/",
+        "referrer": "",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "timestamp": "2026-12-22T17:30:09.869Z"
+      },
+      {
+        "path": "/",
+        "referrer": "test",
+        "userAgent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.10248",
+        "timestamp": "2026-12-22T17:29:20.008Z"
+      }
+    ]
+  },
+  "orders": [],
+  "contacts": []
+}

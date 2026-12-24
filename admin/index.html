@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard — AB-TANGA BLOCK FACTORY</title>
+  <link rel="icon" type="image/jpeg" href="../logo.jpg">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="./admin.css">
+</head>
+<body class="bg-secondary/30 text-foreground min-h-screen">
+  <!-- Login View -->
+  <div id="login-view" class="flex min-h-screen items-center justify-center px-4">
+    <div class="w-full max-w-md rounded-xl border bg-background p-6 shadow-lg">
+      <div class="flex items-center gap-3">
+        <img src="../logo.jpg" alt="AB-TANGA BLOCK FACTORY" class="h-10 w-10 rounded object-contain">
+        <div>
+          <h1 class="font-display text-xl font-bold">AB-TANGA BLOCK FACTORY</h1>
+          <p class="text-xs text-muted-foreground">Admin Control Panel</p>
+        </div>
+      </div>
+      <form id="login-form" class="mt-6 space-y-4">
+        <div>
+          <label for="admin-password" class="text-sm font-medium">Admin Password</label>
+          <input id="admin-password" type="password" required placeholder="Enter admin password" class="mt-1.5 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring">
+          <p class="mt-1 text-xs text-muted-foreground">Default local password: <code>admin123</code></p>
+        </div>
+        <div id="login-error" class="hidden rounded-md bg-destructive/10 px-3 py-2 text-xs font-medium text-destructive"></div>
+        <button type="submit" class="inline-flex h-10 w-full items-center justify-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90">
+          Sign in to Dashboard
+        </button>
+      </form>
+      <div class="mt-4 flex justify-between text-xs text-muted-foreground">
+        <a href="../" class="hover:underline">← Main Website</a>
+        <a href="../order/" class="hover:underline">Order Portal →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard View -->
+  <div id="dashboard-view" hidden>
+    <header class="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+        <div class="flex items-center gap-3">
+          <img src="../logo.jpg" alt="AB-TANGA BLOCK FACTORY" class="h-8 w-8 rounded object-contain">
+          <div>
+            <div class="font-display text-base font-bold leading-tight">AB-TANGA BLOCK FACTORY</div>
+            <div class="text-xs text-muted-foreground">Admin Dashboard</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 text-xs sm:text-sm">
+          <a href="../" class="rounded-md border px-2.5 py-1.5 font-medium hover:bg-secondary">Main Site</a>
+          <a href="../order/" class="rounded-md border px-2.5 py-1.5 font-medium hover:bg-secondary">Order Portal</a>
+          <button id="refresh-btn" type="button" class="rounded-md border px-2.5 py-1.5 font-medium hover:bg-secondary">Refresh</button>
+          <button id="logout-btn" type="button" class="rounded-md bg-destructive/10 px-2.5 py-1.5 font-medium text-destructive hover:bg-destructive/20">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-4 py-6">
+      <!-- Tabs -->
+      <div class="flex flex-wrap gap-2 border-b pb-3" role="tablist">
+        <button type="button" data-admin-tab="analytics" class="admin-tab is-active">Analytics &amp; Visits</button>
+        <button type="button" data-admin-tab="prices" class="admin-tab">Prices &amp; Stock</button>
+        <button type="button" data-admin-tab="settings" class="admin-tab">Contact &amp; Numbers</button>
+        <button type="button" data-admin-tab="orders" class="admin-tab">Orders <span id="badge-orders" class="tab-badge">0</span></button>
+        <button type="button" data-admin-tab="contacts" class="admin-tab">Contact Messages <span id="badge-contacts" class="tab-badge">0</span></button>
+      </div>
+
+      <!-- Analytics Panel -->
+      <section id="panel-analytics" class="mt-6 space-y-6">
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="stat-card">
+            <div class="stat-label">Total Website Visits</div>
+            <div id="stat-total-visits" class="stat-value">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Visits Today</div>
+            <div id="stat-today-visits" class="stat-value">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Orders Received</div>
+            <div id="stat-total-orders" class="stat-value">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Contact Inquiries</div>
+            <div id="stat-total-contacts" class="stat-value">0</div>
+          </div>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-3">
+          <div class="rounded-xl border bg-background p-4 shadow-sm">
+            <h2 class="font-display text-lg font-bold">Visits by Page</h2>
+            <div id="page-breakdown" class="mt-3 space-y-2 text-sm"></div>
+          </div>
+          <div class="rounded-xl border bg-background p-4 shadow-sm lg:col-span-2">
+            <h2 class="font-display text-lg font-bold">Recent Visits</h2>
+            <div class="mt-3 overflow-x-auto">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Page</th>
+                    <th>Referrer</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-visits-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Prices & Stock Panel -->
+      <section id="panel-prices" class="mt-6 space-y-4" hidden>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display text-xl font-bold">Block Prices &amp; Inventory</h2>
+            <p class="text-sm text-muted-foreground">Changes take effect immediately on the Order Portal.</p>
+          </div>
+          <button id="save-products-btn" type="button" class="inline-flex h-10 items-center justify-center rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground hover:opacity-90">
+            Save Prices &amp; Stock
+          </button>
+        </div>
+        <div class="overflow-x-auto rounded-xl border bg-background shadow-sm">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Price (GH₵)</th>
+                <th>Stock Qty</th>
+                <th>Availability</th>
+              </tr>
+            </thead>
+            <tbody id="products-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Settings Panel -->
+      <section id="panel-settings" class="mt-6" hidden>
+        <form id="settings-form" class="max-w-2xl space-y-4 rounded-xl border bg-background p-6 shadow-sm">
+          <div>
+            <h2 class="font-display text-xl font-bold">Contact, Numbers &amp; Business Details</h2>
+            <p class="text-sm text-muted-foreground">Updates WhatsApp buttons, call numbers, footer, and where Contact Us emails go.</p>
+          </div>
+          <div>
+            <label for="set-company" class="text-sm font-medium">Factory / Business Name</label>
+            <input id="set-company" type="text" required class="admin-input mt-1">
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="set-whatsapp" class="text-sm font-medium">WhatsApp Number (digits with country code)</label>
+              <input id="set-whatsapp" type="text" required placeholder="233598955126" class="admin-input mt-1">
+            </div>
+            <div>
+              <label for="set-call" class="text-sm font-medium">Call Phone Number (display)</label>
+              <input id="set-call" type="text" required placeholder="+233 59 895 5126" class="admin-input mt-1">
+            </div>
+          </div>
+          <div>
+            <label for="set-email" class="text-sm font-medium">Contact Email (where Contact Us messages go)</label>
+            <input id="set-email" type="email" required placeholder="info@abtanga-blocks.com" class="admin-input mt-1">
+          </div>
+          <div>
+            <label for="set-address" class="text-sm font-medium">Factory Address</label>
+            <input id="set-address" type="text" required class="admin-input mt-1">
+          </div>
+          <div class="border-t pt-4 space-y-3">
+            <div>
+              <h3 class="font-display text-base font-bold">Google Maps Location</h3>
+              <p class="text-xs text-muted-foreground">Enter coordinates (e.g. <code>5.3018,-1.9886</code>) or a place name to update the live map on the site.</p>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="set-map-query" class="text-sm font-medium">Map Coordinates or Place Query</label>
+                <input id="set-map-query" type="text" placeholder="5.3018,-1.9886" class="admin-input mt-1">
+              </div>
+              <div>
+                <label for="set-map-label" class="text-sm font-medium">Map Label</label>
+                <input id="set-map-label" type="text" placeholder="Tarkwa, Western Region, Ghana" class="admin-input mt-1">
+              </div>
+            </div>
+            <div>
+              <label for="set-map-url" class="text-sm font-medium">Google Maps Directions Link (optional)</label>
+              <input id="set-map-url" type="url" placeholder="https://www.google.com/maps/search/?api=1&query=5.3018,-1.9886" class="admin-input mt-1">
+            </div>
+            <div class="overflow-hidden rounded-lg border bg-secondary/20">
+              <iframe id="admin-map-preview" title="Google Maps Preview" class="h-56 w-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+          <div class="border-t pt-4">
+            <label for="set-password" class="text-sm font-medium">Change Admin Password (optional)</label>
+            <input id="set-password" type="password" placeholder="Leave blank to keep current password" class="admin-input mt-1">
+          </div>
+          <button type="submit" class="inline-flex h-10 items-center justify-center rounded-md bg-primary px-6 text-sm font-semibold text-primary-foreground hover:opacity-90">
+            Save Business Settings
+          </button>
+        </form>
+      </section>
+
+      <!-- Orders Panel -->
+      <section id="panel-orders" class="mt-6 space-y-4" hidden>
+        <h2 class="font-display text-xl font-bold">Customer Orders</h2>
+        <div id="orders-list" class="space-y-3"></div>
+      </section>
+
+      <!-- Contacts Panel -->
+      <section id="panel-contacts" class="mt-6 space-y-4" hidden>
+        <h2 class="font-display text-xl font-bold">Contact Us Inquiries</h2>
+        <div id="contacts-list" class="space-y-3"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="admin-toast" class="admin-toast" hidden></div>
+  <script src="./admin.js"></script>
+</body>
+</html>
